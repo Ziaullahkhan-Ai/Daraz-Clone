@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBazaar - Premium Used Gadgets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-cyan': '#00fff9',
+                        'neon-pink': '#ff00ff',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glow-text { text-shadow: 0 0 10px currentColor; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 255, 249, 0.3); }
+        .modal-backdrop { backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-900 transition-colors duration-300">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-700">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    <h1 class="text-2xl font-bold dark:text-white">Tech<span class="text-cyan-500">Bazaar</span></h1>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors">
+                        <svg id="sunIcon" class="w-6 h-6 text-gray-800 dark:text-yellow-400 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg id="moonIcon" class="w-6 h-6 text-gray-800 dark:text-cyan-400 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                    <button class="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors relative">
+                        <svg class="w-6 h-6 text-gray-800 dark:text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-cyan-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">3</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-8">
+                <button class="tab-btn py-4 px-2 border-b-2 border-cyan-500 text-cyan-500 font-semibold" data-tab="iphones">
+                    iPhones
+                </button>
+                <button class="tab-btn py-4 px-2 border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-semibold" data-tab="laptops">
+                    Gaming Laptops
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        
+        <!-- iPhones Section -->
+        <div id="iphones-section" class="tab-content">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Premium Used iPhones</h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">PTA Approved | Official Warranty | Like New Condition</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- iPhone Product Card 1 -->
+                <div class="product-card card-hover bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 cursor-pointer" data-product="iphone15pro">
+                    <div class="relative bg-gradient-to-br from-gray-100 to-gray-200 dark:from-slate-700 dark:to-slate-600 p-8">
+                        <span class="absolute top-4 right-4 bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">PTA Approved</span>
+<img src="https://i.insider.com/65020c97992da60019ebc235?width=800&format=jpeg&auto=webp" alt="iPhone 15 Pro" class="w-full h-64 object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">iPhone 15 Pro Max</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl font-bold text-cyan-500">₨ 389,999</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400 line-through">₨ 450,000</span>
+                        </div>
+                        
+                        <!-- Specs -->
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">A17 Pro</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">256GB</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">95% New</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 rounded-lg transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- iPhone Product Card 2 -->
+                <div class="product-card card-hover bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 cursor-pointer" data-product="iphone14">
+                    <div class="relative bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900 dark:to-pink-900 p-8">
+                        <span class="absolute top-4 right-4 bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">PTA Approved</span>
+                        <img src="data:image/jpeg;base64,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" alt="iPhone 14" class="w-full h-64 object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">iPhone 14 Pro</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl font-bold text-cyan-500">₨ 289,999</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400 line-through">₨ 350,000</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">A16</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">128GB</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">92% New</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 rounded-lg transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- iPhone Product Card 3 -->
+                <div class="product-card card-hover bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 cursor-pointer" data-product="iphone13">
+                    <div class="relative bg-gradient-to-br from-blue-100 to-cyan-100 dark:from-blue-900 dark:to-cyan-900 p-8">
+                        <span class="absolute top-4 right-4 bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">PTA Approved</span>
+                        <img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=400&q=80" alt="iPhone 13" class="w-full h-64 object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">iPhone 13 Pro Max</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl font-bold text-cyan-500">₨ 189,999</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400 line-through">₨ 250,000</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">A15</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">256GB</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
+                                <svg class="w-5 h-5 text-cyan-500 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-gray-900 dark:text-white">90% New</span>
+                                
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 rounded-lg transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gaming Laptops Section -->
+        <div id="laptops-section" class="tab-content hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-pink-500 glow-text mb-4">Elite Gaming Laptops</h2>
+                <p class="text-gray-400 text-lg">Unleash Your Gaming Potential | Premium Performance</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Gaming Laptop Card 1 -->
+                <div class="product-card card-hover bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl overflow-hidden border border-cyan-500/30 cursor-pointer" data-product="rog">
+                    <div class="relative bg-gradient-to-br from-red-900/20 to-black p-8">
+                        <span class="absolute top-4 right-4 bg-red-500/20 text-red-400 text-xs font-semibold px-3 py-1 rounded-full border border-red-500">RTX 4090</span>
+                        <img src="https://th.bing.com/th/id/OIP.KbtKND6dX4TQWsHwTqFw_gHaEK?w=293&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="ASUS ROG" class="w-full h-64 object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">ASUS ROG Strix Scar 18</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl font-bold text-cyan-400">₨ 799,999</span>
+                            <span class="text-sm text-gray-500 line-through">₨ 950,000</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div class="flex flex-col items-center p-3 bg-slate-700/50 rounded-lg border border-cyan-500/20">
+                                <svg class="w-5 h-5 text-cyan-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-cyan-400">i9-14900HX</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 bg-slate-700/50 rounded-lg border border-cyan-500/20">
+                                <svg class="w-5 h-5 text-cyan-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-cyan-400">64GB RAM</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 bg-slate-700/50 rounded-lg border border-cyan-500/20">
+                                <svg class="w-5 h-5 text-cyan-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-cyan-400">2TB SSD</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-gradient-to-r from-cyan-500 to-pink-500 hover:from-cyan-600 hover:to-pink-600 text-white font-semibold py-3 rounded-lg transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gaming Laptop Card 2 -->
+                <div class="product-card card-hover bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl overflow-hidden border border-green-500/30 cursor-pointer" data-product="razer">
+                    <div class="relative bg-gradient-to-br from-green-900/20 to-black p-8">
+                        <span class="absolute top-4 right-4 bg-green-500/20 text-green-400 text-xs font-semibold px-3 py-1 rounded-full border border-green-500">RTX 4080</span>
+                        <img src="https://th.bing.com/th/id/OIP.KbtKND6dX4TQWsHwTqFw_gHaEK?w=293&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Razer Blade" class="w-full h-64 object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Razer Blade 16</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl font-bold text-green-400">₨ 649,999</span>
+                            <span class="text-sm text-gray-500 line-through">₨ 780,000</span>
+                        </div>
+            
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div class="flex flex-col items-center p-3 bg-slate-700/50 rounded-lg border border-green-500/20">
+                                <svg class="w-5 h-5 text-green-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
